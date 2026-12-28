@@ -1,5 +1,7 @@
 # FanMenu for Android
 
+[![Maven Central](https://img.shields.io/maven-central/v/com.alimuzaffar.lib/fanmenu?label=Maven%20Central)](https://central.sonatype.com/artifact/com.alimuzaffar.lib/fanmenu)
+
 A menu whose buttons grow out of a corner and open like a fan, for Jetpack Compose and for XML
 layouts. Put it behind a floating action button to give that a submenu, or use it on its own.
 
@@ -14,13 +16,15 @@ layouts. Put it behind a floating action button to give that a submenu, or use i
 
 ## Setup
 
+Add the one that fits your app:
+
 ```kotlin
 dependencies {
-    // Jetpack Compose
-    implementation("com.alimuzaffar.lib:fanmenu-compose:2.0.0")
+    // For Jetpack Compose
+    implementation("com.alimuzaffar.lib:fanmenu-compose:2.0.1")
 
-    // XML layouts
-    implementation("com.alimuzaffar.lib:fanmenu:2.0.0")
+    // Or for XML layouts
+    implementation("com.alimuzaffar.lib:fanmenu:2.0.1")
 }
 ```
 
