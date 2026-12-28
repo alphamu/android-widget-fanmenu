@@ -3,7 +3,7 @@
 A menu whose buttons grow out of a corner and open like a fan, for Jetpack Compose and for XML
 layouts. Put it behind a floating action button to give that a submenu, or use it on its own.
 
-![Fan Menu with FAB](https://i.giphy.com/l0DEKHNqfwwCTmS8U.gif) ![Fan Menu without FAB](https://i.giphy.com/eqek1YdF2UFR6.gif)
+![The menu opens, is dragged, and closes](docs/demo.gif)
 
 - As many buttons as you like, with or without icons.
 - Can be moved by touch, and bounces back when it is moved too far.
