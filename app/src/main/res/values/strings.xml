@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Fan Menu</string>
+    <string name="menu">Menu</string>
+    <string name="tab_compose">COMPOSE</string>
+    <string name="tab_view">VIEW</string>
+    <string name="instructions">Tap the star to open the menu, and drag to move it. Tap outside the menu to close it.</string>
     <string name="menu_top_stories">Top Stories</string>
     <string name="menu_sports">Sports News</string>
     <string name="menu_tech">Technology News</string>
