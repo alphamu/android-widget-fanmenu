@@ -1,146 +1,145 @@
-[![Build Status](https://travis-ci.org/BCGDV-ASIA/android-widget-fanmenu.svg?branch=master)](https://travis-ci.org/BCGDV-ASIA/android-widget-fanmenu)
-[![Download](https://api.bintray.com/packages/bcgdv/android/fanmenu/images/download.svg)](https://bintray.com/bcgdv/android/fanmenu/_latestVersion)
-[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-FanMenu-brightgreen.svg?style=flat)](http://android-arsenal.com/details/1/3555)
+# FanMenu for Android
 
-# FanMenu
+A menu whose buttons grow out of a corner and open like a fan, for Jetpack Compose and for XML
+layouts. Put it behind a floating action button to give that a submenu, or use it on its own.
 
-A simple widget that can be used to display menu's which can be animated in and out.
-The menu's can be animated in from behind a button like a FloatingActionButton
-to give an effect of a submenu or can be placed on the screen to work as menus.
+![The menu opens, is dragged, and closes](docs/demo.gif)
 
-[![Build Status](https://travis-ci.org/BCGDV-ASIA/android-widget-fanmenu.svg?branch=master)](https://travis-ci.org/BCGDV-ASIA/android-widget-fanmenu) ![Fan Menu with FAB](http://i.giphy.com/l0DEKHNqfwwCTmS8U.gif) ![Fan Menu without FAB](http://i.giphy.com/eqek1YdF2UFR6.gif)
+- As many buttons as you like, with or without icons.
+- Can be moved by touch, and bounces back when it is moved too far.
+- An optional background that fades in and out with the menu.
+- Mirrored in right-to-left languages.
+- Every button can be reached with a screen reader or a keyboard.
+- Works on Android 6.0 (API 23) and later.
 
-## Features
+## Setup
 
-- Show as many menu items as you like, with or without icons.
-- Icons can be changed when selected.
-- Colors, text and icons can be specified in the xml.
-- If a background color is set, this fades in/out when the menu opens/closes.
-- The menu can be movable or fixed.
-- Menu can reset if moved beyond a certain boundary.
+```kotlin
+dependencies {
+    // Jetpack Compose
+    implementation("com.alimuzaffar.lib:fanmenu-compose:2.0.0")
 
-## Adding it to your project
+    // XML layouts
+    implementation("com.alimuzaffar.lib:fanmenu:2.0.0")
+}
+```
 
-    compile 'com.bcgdv.asia.lib:fanmenu:1.4'
-	
-## Usage
+AppCompat, Compose and Kotlin are not part of these libraries, they are only listed as
+dependencies. Gradle adds a single copy of each to your app, in the newest version that anything in
+the app asks for.
 
-### The menus needs to be configured in the XML.
+## Compose
 
-    <com.bcgdv.asia.lib.fanmenu.FanMenuButtons
-        android:background="#CCFFFFFF"
-        android:id="@+id/myFABSubmenu"
-        android:layout_alignBaseline="@+id/myFAB"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:textColor="@android:color/white"
-        android:paddingRight="@dimen/fab_submenu_margin_right"
-        android:paddingBottom="@dimen/fab_submenu_margin_bottom"
-        android:textSize="14sp"
-        app:fanMenuLabels="@array/fan_labels"
-        app:fanButtonColors="@array/button_colors"
-        app:fanLeftDrawable="@array/button_icons"
-        app:fanRememberMovedPosition="true"
-        app:fanMinBounceBackAngle="-30"
-        app:fanMaxBounceBackAngle="50"
-        android:visibility="gone" />
+```kotlin
+var expanded by rememberSaveable { mutableStateOf(false) }
 
-		
-### Labels need to be defined as `string-array` resource.
+FanMenu(
+    items = listOf(
+        FanMenuItem("Top Stories", Color(0xFFC2185B), painterResource(R.drawable.ic_top)),
+        FanMenuItem("Local News", Color(0xFFE91E63), painterResource(R.drawable.ic_local)),
+    ),
+    expanded = expanded,
+    onDismissRequest = { expanded = false },
+    onItemClick = { index -> },
+    modifier = Modifier.fillMaxSize(),
+    background = Color.White.copy(alpha = 0.8f),
+    contentPadding = PaddingValues(end = 28.dp, bottom = 28.dp),
+)
+```
 
-    <string name="menu_top_stories">Top Stories</string>
-    <string name="menu_sports">Sports News</string>
-    <string name="menu_tech">Technology News</string>
-    <string name="menu_local">Local News</string>
-    <string-array name="fan_labels">
-        <item>@string/menu_top_stories</item>
-        <item>@string/menu_local</item>
-        <item>@string/menu_sports</item>
-        <item>@string/menu_tech</item>
-    </string-array>
+The other parameters match the attributes below. To show a button as selected, pass its index as
+`selectedIndex`.
 
+## XML
 
-### Button colors need to be defined as an `integer-array` resource.
+```xml
+<com.alimuzaffar.lib.widgets.FanMenuButtons
+    android:id="@+id/menu"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#CCFFFFFF"
+    android:paddingEnd="28dp"
+    android:paddingBottom="28dp"
+    android:textColor="@android:color/white"
+    android:textSize="14sp"
+    android:visibility="gone"
+    app:fanButtonColors="@array/button_colors"
+    app:fanLeftDrawable="@array/button_icons"
+    app:fanMenuLabels="@array/fan_labels" />
+```
 
-    <color name="red_1">#C2185B</color>
-    <color name="red_2">#E91E63</color>
-    <color name="red_3">#F44336</color>
-    <color name="red_4">#FF5722</color>
-    <integer-array name="button_colors">
-        <item>@color/red_1</item>
-        <item>@color/red_2</item>
-        <item>@color/red_3</item>
-        <item>@color/red_4</item>
-    </integer-array>
-	
+The buttons are as wide as the view, less its padding, and turn around its bottom end corner. Text
+attributes such as `android:textSize` and `android:fontFamily` apply to the labels.
 
-### Icons need to be defined as an `array` resource.
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `fanMenuLabels` | a `string-array`, required | |
+| `fanButtonColors` | an array of colors, required | |
+| `fanLeftDrawable` | an array of icons, which can have a `state_selected` | no icons |
+| `fanLeftDrawablePadding` | space between the icon and the label | `8dp` |
+| `fanButtonHeight` | height of the buttons | `32dp` |
+| `fanAngleBetweenButtons` | degrees | `10` |
+| `fanAnimationDuration` | milliseconds to grow, and again to open like a fan | `200` |
+| `fanEnableTouchMovement` | whether the fan can be moved by touch | `true` |
+| `fanRememberMovedPosition` | let the fan stay where it was moved to, until it is closed | `false` |
+| `fanMinBounceBackAngle`, `fanMaxBounceBackAngle` | degrees upwards from where it started; beyond these it bounces back anyway | no limit |
 
-    <array name="button_icons">
-        <item>@drawable/bg_addgoal</item>
-        <item>@drawable/ic_cashout</item>
-        <item>@drawable/ic_invest</item>
-        <item>@drawable/ic_qrcode</item>
-    </array>
+```kotlin
+menu.setOnFanButtonClickListener { index -> }
+fab.setOnClickListener { menu.toggleShow() }
+```
 
+`animateIn()`, `animateOut()` and `toggleShow()` animate, `setVisibility()` opens and closes the
+menu at once. `setOnFanAnimationListener` tells you when an animation starts and finishes. While the
+menu is open, a tap next to the buttons closes it. While it is closed, touches go to what is below.
+Without a click listener it ignores all touches.
 
-- `android:background` (Optional) the background drawable will fade in/out as the menu opens and closes. Can be `null`.
-- `app:fanMenuLabels` (Required) a `string-array` from the resources folder. See above or the sample app for more.
-- `app:fanButtonColors` (Required) a `integer-array` of colors for the buttons. Should be the same length as labels.
-- `app:fanLeftDrawable` (Optional) an `array` of drawables should be the same length as labels.
-- `app:fanRememberMovedPosition` (Optional) `true|false` if true, fan will not bounce back after being moved, unless a boundary angle is crossed. `false` by default.
-- `app:fanMinBounceBackAngle` (Optional) `int` lower angle boundary, if this boundary is crossed when moving the fan, the fan will reset to original position. This is measured from the lowest (horizontal) button, "Top Stories" in our example.
-- `app:fanMaxBounceBackAngle` (Optional) `int` upper angle boundary, if this boundary is crossed when moving the fan, the fan will reset to original position. This is measured from the lowest (horizontal) button, "Top Stories" in our example.
-- `app:fanEnableTouchMovement` (Optional) `true|false` should the fan move when dragged. `true` by default.
-- `app:fanButtonHeight` (Optional) `dp` the height of the buttons in DP. `32dp` by default.
-- `app:fanAngleBetweenButtons` (Optional) `int` the angle between the buttons. `10 degrees` by default.
-- `app:fanAnimationDuration` (Optional) `int` the time taken for the open and close animation. `200ms` by default.
+## How it works
 
-## Callbacks
+The buttons are drawn as shapes on a rotated canvas. Text needs more care: Android has to render
+every character again for every new angle, and keeps the results. So while the fan moves, each label
+is rendered once and the result is turned, using one byte per pixel, or four for emoji and shadows.
+As soon as the fan stands still the text is drawn directly again, and the bitmaps are gone. In
+Compose a graphics layer does the same.
 
-	final FanMenuButtons sub = (FanMenuButtons) findViewById(R.id.myFABSubmenu);
-    if (sub != null) {
-        sub.setOnFanButtonClickListener(new FanMenuButtons.OnFanClickListener() {
-            @Override
-            public void onFanButtonClicked(int index) {
-            }
-        });
+## Upgrading from 1.x
 
-		sub.setOnFanAnimationListener(new FanMenuButtons.OnFanAnimationListener() {
-			@Override
-			public void onAnimateInStarted() {
-			}
+- The package is `com.alimuzaffar.lib.widgets`, the Maven group `com.alimuzaffar.lib`. The class is
+  still called `FanMenuButtons` and has the same attributes and listeners.
+- The minimum is now API 23, it was 15. AndroidX replaces the support library.
+- In right-to-left layouts the fan is mirrored. Use `paddingStart` and `paddingEnd`, and place your
+  button at the `end`. `android:layoutDirection="ltr"` on the menu brings the old behavior back.
+- A left padding used to make the buttons too short on the right as well, it no longer does.
+- Calling `toggleShow()`, `animateIn()` or `animateOut()` during an animation turns it around, it
+  used to do nothing. The animation that was interrupted does not report that it finished.
+- `animateIn()` does nothing if the menu is already open.
+- A tap clicks the button that is under the finger, or one very close to it. Before, only the
+  direction counted, taps on the half near the corner did nothing, nor did taps longer than 200 ms.
+- The fan follows the finger exactly, and can be caught while it bounces back.
+- Whether the menu is open, where it was moved to and which button is selected survive rotation.
+- Icons of buttons that are not selected no longer get `state_focused` after a click, and icons can
+  be selected even if some buttons have none.
+- Labels are centered on the button, and end with an ellipsis if they are too long.
+- The `protected` fields and methods are gone.
 
-			@Override
-			public void onAnimateOutStarted() {
-			}
+## Building
 
-			@Override
-			public void onAnimateInFinished() {
-			}
+`./gradlew :app:installDebug` installs the demo app, which shows the Compose and the XML version.
 
-			@Override
-			public void onAnimateOutFinished() {
-			}
-		});
-	}
-	
-## Known Issues
+`./gradlew test` also saves the frames of each animation to `build/frames` in each module.
+`./gradlew publishToMavenLocal` publishes to your machine, and
+`./gradlew publishToMavenCentral` to Maven Central, which needs
+[credentials and a signing key](https://vanniktech.github.io/gradle-maven-publish-plugin/central/).
 
-- RTL support is not great.
-- Motion may not be smooth when you release the fan and try to move it again.
+## More widgets
 
-License
-=======
+These share a Maven group and can be used together in one app.
 
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
+- [AnimatedEditText](https://github.com/alphamu/AnimatedEditText): text fields that animate the text as you type.
+- [PinEntryEditText](https://github.com/alphamu/PinEntryEditText): a field for PINs and one-time codes.
+- [TickTock](https://github.com/alphamu/android-widget-ticktock): a ring that counts down or up.
+- [ConnectPattern](https://github.com/alphamu/android-widget-connectpattern): dots to connect, like a lock screen pattern.
 
-    http://www.apache.org/licenses/LICENSE-2.0
+## License
 
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
+Licensed under the [Apache License, Version 2.0](LICENSE).

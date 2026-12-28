@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only for the unit tests, which can not have resources of their own. Not in the release. -->
+<resources>
+    <string-array name="fan_test_labels" translatable="false">
+        <item>Top Stories</item>
+        <item>Local News</item>
+        <item>Sports \u2605</item>
+        <item>A label that is much too long to ever fit on one of these buttons</item>
+        <item>\u0645\u0631\u062D\u0628\u0627</item>
+    </string-array>
+    <array name="fan_test_colors">
+        <item>#FFC2185B</item>
+        <item>#FF1E63E9</item>
+        <item>#FF2E7D32</item>
+        <item>#FFFF5722</item>
+        <item>#FF6A1B9A</item>
+    </array>
+    <array name="fan_test_icons">
+        <item>@drawable/fan_test_icon</item>
+        <item>@drawable/fan_test_icon</item>
+        <item>@drawable/fan_test_icon</item>
+        <item>@drawable/fan_test_icon</item>
+    </array>
+</resources>
